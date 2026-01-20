@@ -19,6 +19,11 @@ class PlayerTreeModel : public TreeModel {
 		explicit PlayerTreeModel(const QList<Library::TrackMetadata> &tracks, const QVariantList &columnsNames = {}, QObject *parent = nullptr);
 		~PlayerTreeModel() override;
 
+		QString itemToolTip(const QModelIndex &index) const override;
+
+		bool isValidValue(const QModelIndex &index, const QVariant &value) const override;
+
+
 		void updateModelData(const QList<Library::TrackMetadata> &trackMetadatas); // Aktualizuje dane w modelu
 
 	  protected:

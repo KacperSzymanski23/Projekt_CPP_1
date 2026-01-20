@@ -20,6 +20,11 @@ class MiddleTreeModel : public TreeModel {
 
 		void updateModelData(const QList<Library::Artist> &artists); // Aktualizuje dane w modelu
 
+		QString itemToolTip(const QModelIndex &index) const override;
+
+		bool isValidValue(const QModelIndex &index, const QVariant &value) const override;
+
+
 	  protected:
 		void setupModelData(TreeItem *parent) override; // Wypełnia model danymi z listy metadanych piosenek
 

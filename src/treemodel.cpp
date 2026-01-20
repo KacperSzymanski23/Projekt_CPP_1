@@ -26,12 +26,26 @@ int32_t TreeModel::columnCount(const QModelIndex &parent) const {
 QVariant TreeModel::data(const QModelIndex &index, int32_t role) const {
 		ZoneScoped;
 
-		if (!index.isValid() || role != Qt::DisplayRole) {
+		if (!index.isValid()) {
 				return {};
 		}
 
-		const TreeItem *item = static_cast<const TreeItem *>(index.internalPointer());
-		return item->data(index.column());
+		if (role == Qt::ToolTipRole) {
+				return itemToolTip(index);
+		}
+
+		if (role == Qt::DisplayRole) {
+				const TreeItem *item = static_cast<const TreeItem *>(index.internalPointer());
+				const QVariant DATA{item->data(index.column())};
+
+				if (isValidValue(index, DATA))
+				{
+					return DATA;
+				}
+				return {"Unknown"};
+		}
+
+		return {};
 }
 
 QVariant TreeModel::data(const QModelIndex &index, int32_t role, int32_t column) {
@@ -129,14 +143,30 @@ void TreeModel::setColumnsNames(const QVariantList &columnsNames) {
 		endResetModel();
 }
 
-void TreeModel::initModel() {
+TreeItem *TreeModel::itemAtIndex(const QModelIndex &index) const {
+		if (index.isValid()) {
+				return static_cast<TreeItem *>(index.internalPointer());
+		}
+		return p_rootItem.get();
+}
+
+void TreeModel::clear() {
 		beginResetModel();
 
 		// Usuwamy wszystkie dzieci elementu głównego
 		if (p_rootItem != nullptr) {
 				p_rootItem->clearChildren();
 		}
+		endResetModel();
+}
 
+bool TreeModel::isValidValue(const QModelIndex &index, const QVariant &value) const
+{
+	return index.isValid();
+}
+
+void TreeModel::initModel() {
+		beginResetModel();
 		setupModelData(p_rootItem.get());
 		endResetModel();
 }

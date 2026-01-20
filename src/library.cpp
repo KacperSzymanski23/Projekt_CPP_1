@@ -164,7 +164,7 @@ QPair<Library::TrackMetadata, QString> Library::extractMetadata(const QString &p
 
 		// path jest wogóle niepotrzebny ponieważ obecną ścieżkę można uzyskać
 		// z m_queue.currentMedia()
-		Library::TrackMetadata metadata = {
+		TrackMetadata metadata = {
 			.number = NUMBER,
 			.title = TITLE,
 			.album = ALBUM,
@@ -180,14 +180,6 @@ QPair<Library::TrackMetadata, QString> Library::extractMetadata(const QString &p
 		if (metadata.title.isEmpty()) {
 				// Ustawia nazwę utworu na nazwę pliku
 				metadata.title = path.split("/").last();
-		}
-
-		if (metadata.artist.isEmpty()) {
-				metadata.artist = "Unknown";
-		}
-
-		if (metadata.album.isEmpty()) {
-				metadata.album = "Unknown";
 		}
 
 		return {metadata, path};

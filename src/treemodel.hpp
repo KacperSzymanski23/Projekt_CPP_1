@@ -30,7 +30,15 @@ class TreeModel : public QAbstractItemModel {
 
 		void setColumnsNames(const QVariantList &columnsNames); // Ustawia nazwy kolumn
 
-	  protected:
+		virtual QString itemToolTip(const QModelIndex &index) const = 0; // Dodaje dymek z przydatnymi informacjami
+
+		virtual TreeItem* itemAtIndex(const QModelIndex &index) const; // Zwraca wzkaźnik do itemu o danym indeksi
+
+		virtual void clear(); // Czyści model
+
+		virtual bool isValidValue(const QModelIndex &index, const QVariant &value) const;
+
+	protected:
 		void initModel();                                  // Inicjalizuje model
 		virtual void setupModelData(TreeItem *parent) = 0; // Wypełnia model danymi z listy metadanych piosenek
 

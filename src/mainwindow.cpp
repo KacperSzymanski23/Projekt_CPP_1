@@ -383,7 +383,8 @@ void MainWindow::showAlbums() {
 		// Wczytywanie albumów do modelu
 		for (const auto &artist : m_library.getArtistList()) {
 				for (const auto &album : artist.getItems()) {
-						QStandardItem *item = new QStandardItem(Icons::ALBUMS, album.getName());
+						const QString ALBUM_NAME = album.getName().isEmpty() ? "Unknown" : album.getName();
+						QStandardItem *item = new QStandardItem(Icons::ALBUMS, ALBUM_NAME);
 						m_middleModel->appendRow(item);
 				}
 		}
