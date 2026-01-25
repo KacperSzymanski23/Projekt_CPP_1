@@ -96,15 +96,6 @@ void MainWindow::setupConnections() {
 				m_playbackControlsWidget->setPlayerState(arg);
 		});
 
-		// Połączenie odpowiadające za aktualizowanie stanu "Favorite" PlayerControls
-		connect(m_playbackControlsWidget, &PlayerControls::changeFavoriteState, this, [this](bool arg) {
-				if (arg) {
-						addSongToPlaylist("Favorite.txt");
-				} else {
-						removeSongFromPlaylist("Favorite.txt", m_playbackQueue->currentMedia());
-				}
-		});
-
 		// Połączenie odpowiadające za aktualizowanie m_library i modeli w przypadku zmiany ustawień programu
 		connect(m_sideBarWidget, &SideBar::settingsChanged, this, [this]() {
 				m_settings.loadSettings();
