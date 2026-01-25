@@ -32,7 +32,7 @@ Gdy zależności są już zainstalowane w systemie konieczne jest dodanie nastę
 - PKG_CONFIG_PATH ustawiamy na <ścieżka miejsca gdzie Qt jest zainstalowane>\6.10.1\< nazwa wybranego kompilatora np. mingw_64 >\lib\pkgconfig np. C:\Qt\6.10.1\mingw_64\lib\pkgconfig
 - PKG_CONFIG_LIBDIR taksamo jak PKG_CONFIG_PATH
 - PATH dodajemy ścieżki do plików wykonywalnych narzędzi:
-  - Qt < ścieżka do Qt >\6.10.1\< nazwa wybranego kompilatora np. mingw_64 >\bin np. C:\Qt\6.10.1\mingw_64\bin
+  - Qt < ścieżka do Qt >\6.10.1\ < nazwa wybranego kompilatora np. mingw_64 >\bin np. C:\Qt\6.10.1\mingw_64\bin
   - Meson < ścieżka do Meson >\bin np. C:\meson\bin
   - Git < ścieżka do Git >\bin np. C:\Program Files\Git\bin
   - Pkg-config-lite < ścieżka do Pkg-config-lite >\bin np. C:\pkg-config-lite\bin
